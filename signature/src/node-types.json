@@ -709,6 +709,10 @@
         {
           "type": "record_field",
           "named": true
+        },
+        {
+          "type": "record_spread",
+          "named": true
         }
       ]
     }
@@ -15722,6 +15726,10 @@
         {
           "type": "record_field",
           "named": true
+        },
+        {
+          "type": "record_spread",
+          "named": true
         }
       ]
     }
@@ -16018,6 +16026,234 @@
     }
   },
   {
+    "type": "record_spread",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_literal",
+            "named": true
+          },
+          {
+            "type": "active_pattern_expression",
+            "named": true
+          },
+          {
+            "type": "address_of_expression",
+            "named": true
+          },
+          {
+            "type": "anonymous_record_expression",
+            "named": true
+          },
+          {
+            "type": "application_expression",
+            "named": true
+          },
+          {
+            "type": "array_expression",
+            "named": true
+          },
+          {
+            "type": "begin_end_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "bracket_index_expression",
+            "named": true
+          },
+          {
+            "type": "ce_result_expr",
+            "named": true
+          },
+          {
+            "type": "computation_expression",
+            "named": true
+          },
+          {
+            "type": "deref_expression",
+            "named": true
+          },
+          {
+            "type": "do_expression",
+            "named": true
+          },
+          {
+            "type": "dot_expression",
+            "named": true
+          },
+          {
+            "type": "dynamic_expression",
+            "named": true
+          },
+          {
+            "type": "for_expression",
+            "named": true
+          },
+          {
+            "type": "function_expression",
+            "named": true
+          },
+          {
+            "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
+            "named": true
+          },
+          {
+            "type": "inline_il_expression",
+            "named": true
+          },
+          {
+            "type": "keyword_cast_expression",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "let_expression",
+            "named": true
+          },
+          {
+            "type": "list_expression",
+            "named": true
+          },
+          {
+            "type": "long_identifier",
+            "named": true
+          },
+          {
+            "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "nameof_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "not_function",
+            "named": true
+          },
+          {
+            "type": "object_construction_expression",
+            "named": true
+          },
+          {
+            "type": "object_expression",
+            "named": true
+          },
+          {
+            "type": "operator_application",
+            "named": true
+          },
+          {
+            "type": "operator_name",
+            "named": true
+          },
+          {
+            "type": "optional_named_arg",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_bang_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_keyword_expression",
+            "named": true
+          },
+          {
+            "type": "qualified_operator_expression",
+            "named": true
+          },
+          {
+            "type": "record_expression",
+            "named": true
+          },
+          {
+            "type": "sequence_expression",
+            "named": true
+          },
+          {
+            "type": "srtp_call_expression",
+            "named": true
+          },
+          {
+            "type": "struct_anonymous_record_expression",
+            "named": true
+          },
+          {
+            "type": "struct_tuple_expression",
+            "named": true
+          },
+          {
+            "type": "try_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "type_application_expression",
+            "named": true
+          },
+          {
+            "type": "type_keyword_expression",
+            "named": true
+          },
+          {
+            "type": "typecast_expression",
+            "named": true
+          },
+          {
+            "type": "typed_expression",
+            "named": true
+          },
+          {
+            "type": "typed_quotation",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "untyped_quotation",
+            "named": true
+          },
+          {
+            "type": "use_binding",
+            "named": true
+          },
+          {
+            "type": "while_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "record_type_defn",
     "named": true,
     "fields": {},
@@ -16031,6 +16267,10 @@
         },
         {
           "type": "record_type_field",
+          "named": true
+        },
+        {
+          "type": "record_type_spread",
           "named": true
         },
         {
@@ -16088,6 +16328,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "record_type_spread",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -21596,6 +21852,10 @@
   },
   {
     "type": "..",
+    "named": false
+  },
+  {
+    "type": "...",
     "named": false
   },
   {

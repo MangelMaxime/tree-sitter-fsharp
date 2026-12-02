@@ -1694,3 +1694,51 @@ type R =
             (identifier)
             (long_identifier
               (identifier))))))))
+
+================================================================================
+Record type spreads
+================================================================================
+
+type R3 = { ...R1; Y : decimal }
+
+type R4<'a> =
+    { ...R1<'a>
+      ...R2
+      Z : string }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_decl
+    (identifier)
+    (record_type_defn
+      (record_type_spread
+        (type_expression
+          (long_identifier
+            (identifier))))
+      (record_type_field
+        (identifier)
+        (type_expression
+          (long_identifier
+            (identifier))))))
+  (type_decl
+    (identifier)
+    (type_parameter_list
+      (type_parameter))
+    (record_type_defn
+      (record_type_spread
+        (type_expression
+          (generic_type
+            (long_identifier
+              (identifier))
+            (type_expression
+              (type_parameter)))))
+      (record_type_spread
+        (type_expression
+          (long_identifier
+            (identifier))))
+      (record_type_field
+        (identifier)
+        (type_expression
+          (long_identifier
+            (identifier)))))))

@@ -3868,3 +3868,52 @@ let g = emit <@@ 1 @@>
         (identifier))
       (untyped_quotation
         (int_literal)))))
+
+================================================================================
+Record expression spreads
+================================================================================
+
+let a = { ...r1; A = 3; ...r2 }
+
+let b =
+    { ...r1
+      Y = 1.2m }
+
+let c = {| ...r1; B = 2 |}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (record_expression
+      (record_spread
+        (long_identifier
+          (identifier)))
+      (record_field
+        (long_identifier
+          (identifier))
+        (int_literal))
+      (record_spread
+        (long_identifier
+          (identifier)))))
+  (let_binding
+    (identifier)
+    (record_expression
+      (record_spread
+        (long_identifier
+          (identifier)))
+      (record_field
+        (long_identifier
+          (identifier))
+        (float_literal))))
+  (let_binding
+    (identifier)
+    (anonymous_record_expression
+      (record_spread
+        (long_identifier
+          (identifier)))
+      (record_field
+        (long_identifier
+          (identifier))
+        (int_literal)))))

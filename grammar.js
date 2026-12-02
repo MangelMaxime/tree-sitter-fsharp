@@ -820,9 +820,11 @@ export default grammar({
             repeat($.xml_doc_comment),
             optional($.access_modifier),
             "{",
-            indentedOrInlineFieldList($, $.record_type_field, TYPE_PREC.POSTFIX + 1, { sameLineBraceForm: true }),
+            indentedOrInlineFieldList($, choice($.record_type_field, $.record_type_spread), TYPE_PREC.POSTFIX + 1, { sameLineBraceForm: true }),
             "}",
         ),
+
+        record_type_spread: $ => prec(TYPE_PREC.POSTFIX, seq("...", field('type', $.type_expression))),
 
         // prec(POSTFIX) ties the field's reduce with postfix_type's shift, so the
         // prec.dynamic in record_type_defn decides.
@@ -1195,7 +1197,9 @@ export default grammar({
             "}",
         ),
 
-        _record_fields: $ => indentedOrInlineFieldList($, $.record_field, PREC.APP_EXPR + 1, { sameLineBraceForm: true }),
+        _record_fields: $ => indentedOrInlineFieldList($, choice($.record_field, $.record_spread), PREC.APP_EXPR + 1, { sameLineBraceForm: true }),
+
+        record_spread: $ => prec(PREC.APP_EXPR, seq("...", field('value', $._expression))),
 
         // prec(APP_EXPR) lets the callers' prec.dynamic prefer a new field over extending
         // the value by application.

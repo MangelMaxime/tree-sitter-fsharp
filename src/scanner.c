@@ -879,6 +879,12 @@ static bool ce_brace_content_is_ce_body(TSLexer *lexer) {
     }
     int32_t c = lexer->lookahead;
     if (c == '}') return true;
+    if (c == '.') {
+        lexer->advance(lexer, true);
+        if (lexer->lookahead != '.') return true;
+        lexer->advance(lexer, true);
+        return lexer->lookahead != '.';
+    }
     if (c == '!') {                            // `{ !cell with ... }`: dereferenced copy-update base
         lexer->advance(lexer, true);
         c = lexer->lookahead;
@@ -1325,7 +1331,10 @@ static Step scan_record_open(Scanner *s, TSLexer *lexer, const bool *valid) {
         if (!skip_bracket_attrs(lexer)) return DECLINED;
         c = lexer->lookahead;
     }
-    if (is_name_start(c)) {
+    if (c == '.') {
+        lexer->advance(lexer, true);
+        if (lexer->lookahead == '.') { lexer->advance(lexer, true); ok = lexer->lookahead == '.'; }
+    } else if (is_name_start(c)) {
         peek_name_capture(lexer, w0, sizeof(w0));
         // `{ inherit Base(...) ... }` is object construction; the base call has no `=`/`:`.
         if (!strcmp(w0, "inherit")) { push(s, S_BRACKET, col); return emit(lexer, RECORD_OPEN); }

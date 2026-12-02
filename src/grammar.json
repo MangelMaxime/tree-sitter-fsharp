@@ -3674,8 +3674,17 @@
                   "name": "_record_open"
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "record_type_field"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "record_type_field"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "record_type_spread"
+                    }
+                  ]
                 },
                 {
                   "type": "REPEAT",
@@ -3696,8 +3705,17 @@
                         ]
                       },
                       {
-                        "type": "SYMBOL",
-                        "name": "record_type_field"
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "record_type_field"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "record_type_spread"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -3733,8 +3751,17 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "record_type_field"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "record_type_field"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "record_type_spread"
+                    }
+                  ]
                 },
                 {
                   "type": "REPEAT",
@@ -3749,8 +3776,17 @@
                           "value": ";"
                         },
                         {
-                          "type": "SYMBOL",
-                          "name": "record_type_field"
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "record_type_field"
+                            },
+                            {
+                              "type": "SYMBOL",
+                              "name": "record_type_spread"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -3777,6 +3813,27 @@
           "value": "}"
         }
       ]
+    },
+    "record_type_spread": {
+      "type": "PREC",
+      "value": 3,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "..."
+          },
+          {
+            "type": "FIELD",
+            "name": "type",
+            "content": {
+              "type": "SYMBOL",
+              "name": "type_expression"
+            }
+          }
+        ]
+      }
     },
     "record_type_field": {
       "type": "CHOICE",
@@ -6039,8 +6096,17 @@
               "name": "_record_open"
             },
             {
-              "type": "SYMBOL",
-              "name": "record_field"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "record_field"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "record_spread"
+                }
+              ]
             },
             {
               "type": "REPEAT",
@@ -6061,8 +6127,17 @@
                     ]
                   },
                   {
-                    "type": "SYMBOL",
-                    "name": "record_field"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "record_field"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "record_spread"
+                      }
+                    ]
                   }
                 ]
               }
@@ -6098,8 +6173,17 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "record_field"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "record_field"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "record_spread"
+                }
+              ]
             },
             {
               "type": "REPEAT",
@@ -6114,8 +6198,17 @@
                       "value": ";"
                     },
                     {
-                      "type": "SYMBOL",
-                      "name": "record_field"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "record_field"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "record_spread"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -6136,6 +6229,27 @@
           ]
         }
       ]
+    },
+    "record_spread": {
+      "type": "PREC",
+      "value": 16,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "..."
+          },
+          {
+            "type": "FIELD",
+            "name": "value",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          }
+        ]
+      }
     },
     "record_field": {
       "type": "PREC",

@@ -665,6 +665,10 @@
         {
           "type": "record_field",
           "named": true
+        },
+        {
+          "type": "record_spread",
+          "named": true
         }
       ]
     }
@@ -5179,6 +5183,10 @@
         {
           "type": "record_field",
           "named": true
+        },
+        {
+          "type": "record_spread",
+          "named": true
         }
       ]
     }
@@ -5263,6 +5271,22 @@
     }
   },
   {
+    "type": "record_spread",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "record_type_defn",
     "named": true,
     "fields": {},
@@ -5276,6 +5300,10 @@
         },
         {
           "type": "record_type_field",
+          "named": true
+        },
+        {
+          "type": "record_type_spread",
           "named": true
         },
         {
@@ -5333,6 +5361,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "record_type_spread",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -7465,6 +7509,10 @@
   },
   {
     "type": "..",
+    "named": false
+  },
+  {
+    "type": "...",
     "named": false
   },
   {
