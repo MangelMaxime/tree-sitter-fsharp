@@ -4486,7 +4486,7 @@
 1141:13	flag	variable.parameter
 1141:18	=	operator
 1142:0	#if 	keyword.directive
-1142:4	CHECK_A	-
+1142:4	CHECK_A	constant
 1143:8	flag	-
 1143:13	&&	operator
 1143:16	true	constant.builtin.boolean
@@ -4505,7 +4505,7 @@
 1149:14	value	-
 1149:20	with	keyword.control
 1150:0	#if 	keyword.directive
-1150:4	CHECK_A	-
+1150:4	CHECK_A	constant
 1151:8	|	keyword.control
 1151:10	Some	constructor
 1151:15	text	variable
@@ -4528,10 +4528,10 @@
 1157:8	chained	function
 1157:16	=	operator
 1158:0	#if 	keyword.directive
-1158:4	CHECK_A	-
+1158:4	CHECK_A	constant
 1159:8	1	constant.numeric.integer
 1160:0	#elif 	keyword.directive
-1160:6	CHECK_B	-
+1160:6	CHECK_B	constant
 1161:8	2	constant.numeric.integer
 1162:0	#else	keyword.directive
 1163:8	3	constant.numeric.integer
