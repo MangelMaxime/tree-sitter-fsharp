@@ -168,6 +168,8 @@
 (preproc_else_kw) @preproc
 (line_directive) @preproc
 (preproc_endif_kw) @preproc
+(preproc_symbol) @constant
+(preproc_expression "!" @operator)
 
 (line_comment) @comment
 (xml_doc_comment) @comment.doc

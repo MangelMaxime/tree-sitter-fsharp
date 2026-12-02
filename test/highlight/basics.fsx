@@ -31,6 +31,7 @@ let tagged () = "text"
 
 #if DEBUG
 // <- keyword.directive
+//   ^ constant
 let dbg = true
 //        ^ constant.builtin.boolean
 #else

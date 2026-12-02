@@ -170,6 +170,8 @@
 (preproc_else_kw) @keyword.directive
 (line_directive) @keyword.directive
 (preproc_endif_kw) @keyword.directive
+(preproc_symbol) @constant
+(preproc_expression "!" @operator)
 
 (line_comment) @comment
 (xml_doc_comment) @comment.documentation

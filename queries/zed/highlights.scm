@@ -166,8 +166,8 @@
 (preproc_else_kw) @preproc
 (line_directive) @preproc
 (preproc_endif_kw) @preproc
-; the `#if`/`#elif` condition (`FABLE_COMPILER || …`) is left UNCOLOURED (default)
-; — only the directive keyword is highlighted, not the symbols in the condition.
+(preproc_symbol) @constant
+(preproc_expression "!" @operator)
 (shebang) @preproc
 
 (line_comment) @comment
