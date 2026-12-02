@@ -12,3 +12,7 @@ let boom () = raise (exn "x")
 
 type Csv = CsvProvider<Sample=SampleFile>
 //                            ^ constant
+
+type Spread = { ...Base; Extra : int }
+//              ^ operator
+//                 ^ type
