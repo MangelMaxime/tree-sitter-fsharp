@@ -1,5 +1,5 @@
 ---
-last_commit_released: 73fcdcd729c98a2f411e7c8271787056baf5e295
+last_commit_released: 116d3b46407818b8cb33d7d3db2729e6b40d8377
 name: tree-sitter-fsharp
 updaters:
   - json:
@@ -23,6 +23,24 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 This changelog is generated using [EasyBuild.ShipIt](https://github.com/easybuild-org/EasyBuild.ShipIt).
 
 ⚠ Only edit the front matter metadata at the top of this file. All other changes will be overwritten when a new release is created.
+
+## 0.3.0 - 2026-12-02
+
+### 🚀 Features
+
+* *(grammar)* Support while! ([167fc12](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/167fc121a8587271149a9fda42368414eead6813))
+* *(grammar)* Parse #if conditions into symbols ([fbb0f90](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/fbb0f90ec6e8a0937eee5f3be363cfa991df3478))
+* *(grammar)* Support record spreads ([46b074e](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/46b074ee76d92445c2aa9d782d4aa242567f6bec))
+* *(queries)* Derive the Neovim signature queries ([3b7f8fd](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/3b7f8fd3896307dd020c0d416dbc485396293da8))
+* *(queries)* Highlight #if condition symbols ([53a286b](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/53a286b5b7cedca4155a3fa6dec6995dd013c3e8))
+* *(queries)* Highlight the spread operator ([0aa83fa](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/0aa83fa61623fd8ac1c774553757cf3881c1fe1b))
+
+### 🐞 Bug Fixes
+
+* *(queries)* Colour every parameter of a binding or member, not only the first ([77b822c](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/77b822c9bf16a9ab28728395bbaff23b72c49ba6))
+* *(scanner)* Treat \{ in an interpolated string as a hole ([f750e1f](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/f750e1fa8dedbc37897d951b0fc9ad5cb37bb7d5))
+
+<strong><small>[View changes on Github](https://github.com/MangelMaxime/tree-sitter-fsharp/compare/73fcdcd729c98a2f411e7c8271787056baf5e295..116d3b46407818b8cb33d7d3db2729e6b40d8377)</small></strong>
 
 ## 0.2.1 - 2026-09-15
 

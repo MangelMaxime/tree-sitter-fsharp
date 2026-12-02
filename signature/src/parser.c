@@ -705224,8 +705224,8 @@ TS_PUBLIC const TSLanguage *tree_sitter_fsharp_signature(void) {
     .max_reserved_word_set_size = 31,
     .metadata = {
       .major_version = 0,
-      .minor_version = 2,
-      .patch_version = 1,
+      .minor_version = 3,
+      .patch_version = 0,
     },
   };
   return &language;
