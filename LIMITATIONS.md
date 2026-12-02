@@ -88,11 +88,11 @@ rejected (it is invalid F#, FS0010). 217 corpus files rely on `;;` as a statemen
 terminator against 3 occurrences of the bad shape, two of which are test fixtures.
 Removing it from `extras` is a bad trade.
 
-## Accepted: `#if` conditions absorb the rest of the line
+## Resolved: `#if` conditions absorb the rest of the line
 
-`preproc_expression` is `token(/[^\n\r]+/)` and `preproc_if` is an `extra`, so any
-`#if <anything>` line is skippable in any state. Tightening it must still accept the ~49 of
-430 distinct corpus conditions that carry a trailing `//` or `(* *)` comment.
+`preproc_expression` is a sequence of `preproc_symbol`, `&&`, `||`, `!`, `(` and `)`. The
+zero-width `_preproc_eol` scanner token ends the condition at the newline, so a trailing `//`
+or `(* *)` comment is a comment node.
 
 ## Resolved: a non-CE `for` with a multi-statement body
 

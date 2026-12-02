@@ -635,7 +635,8 @@ val release: unit -> unit
         (identifier))))
   (preproc_if
     (preproc_if_kw)
-    (preproc_expression))
+    (preproc_expression
+      (preproc_symbol)))
   (val_field
     (identifier)
     (type_expression

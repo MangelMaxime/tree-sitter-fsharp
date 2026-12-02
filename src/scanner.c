@@ -63,6 +63,7 @@ typedef enum {
     PAREN_BLOCK_OPEN,     // zero-width: `(` block; pushes S_EXPR with par=1, closed only by `)`
     INFIX_BLOCK_OPEN,     // zero-width: `&&`/`||` then a deeper `let`/`use` line; pushes S_EXPR with inf=1
     FIELD_BLOCK_OPEN,     // zero-width: record field `=` then a newline; pushes S_EXPR
+    PREPROC_EOL,          // zero-width: the end of a `#if`/`#elif` condition line
 } Sym;
 
 // Sorts. All but S_MATCH and S_BRACKET close on dedent via LAYOUT_END.
@@ -2013,6 +2014,14 @@ static bool scanner_scan(void *p, TSLexer *lexer, const bool *valid) {
     if (valid[INTERP_STRING_TEXT])   { bool ok = scan_interp_text(lexer, TX_STRING);   if (ok) lexer->result_symbol = INTERP_STRING_TEXT;   return ok; }
     if (valid[INTERP_VERBATIM_TEXT]) { bool ok = scan_interp_text(lexer, TX_VERBATIM); if (ok) lexer->result_symbol = INTERP_VERBATIM_TEXT; return ok; }
     if (valid[INTERP_TRIPLE_TEXT])   { bool ok = scan_interp_text(lexer, TX_TRIPLE);   if (ok) lexer->result_symbol = INTERP_TRIPLE_TEXT;   return ok; }
+
+    if (valid[PREPROC_EOL]) {
+        while (lexer->lookahead == ' ' || lexer->lookahead == '\t') lexer->advance(lexer, true);
+        if (lexer->lookahead == '\n' || lexer->lookahead == '\r' || lexer->eof(lexer)) {
+            lexer->result_symbol = PREPROC_EOL;
+            return true;
+        }
+    }
 
     // The source file is an S_DECL body at column 0. It is never popped: no dedent below
     // column 0 exists and `_layout_end` is not valid at file scope.

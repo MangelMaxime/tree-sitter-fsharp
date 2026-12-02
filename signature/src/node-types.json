@@ -14035,6 +14035,21 @@
     }
   },
   {
+    "type": "preproc_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "preproc_symbol",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "preproc_if",
     "named": true,
     "extra": true,
@@ -22003,15 +22018,15 @@
     "extra": true
   },
   {
-    "type": "preproc_expression",
-    "named": true
-  },
-  {
     "type": "preproc_if_kw",
     "named": true
   },
   {
     "type": "preproc_keyword",
+    "named": true
+  },
+  {
+    "type": "preproc_symbol",
     "named": true
   },
   {

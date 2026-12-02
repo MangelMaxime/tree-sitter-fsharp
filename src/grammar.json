@@ -15924,10 +15924,42 @@
       }
     },
     "preproc_expression": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "preproc_symbol"
+          },
+          {
+            "type": "STRING",
+            "value": "&&"
+          },
+          {
+            "type": "STRING",
+            "value": "||"
+          },
+          {
+            "type": "STRING",
+            "value": "!"
+          },
+          {
+            "type": "STRING",
+            "value": "("
+          },
+          {
+            "type": "STRING",
+            "value": ")"
+          }
+        ]
+      }
+    },
+    "preproc_symbol": {
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "[^\\n\\r]+"
+        "value": "[A-Za-z_][A-Za-z0-9_']*"
       }
     },
     "preproc_if": {
@@ -15944,6 +15976,10 @@
             "type": "SYMBOL",
             "name": "preproc_expression"
           }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_preproc_eol"
         }
       ]
     },
@@ -15961,6 +15997,10 @@
             "type": "SYMBOL",
             "name": "preproc_expression"
           }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_preproc_eol"
         }
       ]
     }
@@ -16292,6 +16332,10 @@
     {
       "type": "SYMBOL",
       "name": "_field_block_open"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_preproc_eol"
     }
   ],
   "inline": [],

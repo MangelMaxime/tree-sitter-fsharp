@@ -157,6 +157,7 @@ export default grammar({
         $._paren_block_open,  // zero-width: `(` followed by a newline - the body is a layout block closed by `)`
         $._infix_block_open,  // zero-width: `&&` / `||` ending a line with a deeper next line - the right operand is a layout block
         $._field_block_open,  // zero-width: record field `=` followed by a newline - the value is a layout block
+        $._preproc_eol,       // zero-width: the end of a `#if`/`#elif` condition line
     ],
 
     extras: $ => [/\s+/, $.xml_doc_comment, $.line_comment, $.block_comment, $.block_doc_comment,
@@ -2691,13 +2692,12 @@ export default grammar({
         preproc_else_kw: _ => token(prec(1, seq("#else", /[ \t]*/))),
         preproc_endif_kw: _ => token(prec(1, seq("#endif", /[ \t]*/))),
 
-        // `preproc_if` is an `extra` and extras must have an unambiguous ending, so the whole
-        // condition is one atomic token and cannot be sub-coloured.
-        preproc_expression: _ => token(/[^\n\r]+/),
+        preproc_expression: $ => repeat1(choice($.preproc_symbol, "&&", "||", "!", "(", ")")),
+        preproc_symbol: _ => token(/[A-Za-z_][A-Za-z0-9_']*/),
 
         // Body-less nodes in `extras`, so a directive may sit in any context; the guarded code is
         // parsed in place, with the `#if` and `#else` branches as siblings.
-        preproc_if: $ => seq($.preproc_if_kw, field('condition', $.preproc_expression)),
-        preproc_elif: $ => seq($.preproc_elif_kw, field('condition', $.preproc_expression)),
+        preproc_if: $ => seq($.preproc_if_kw, field('condition', $.preproc_expression), $._preproc_eol),
+        preproc_elif: $ => seq($.preproc_elif_kw, field('condition', $.preproc_expression), $._preproc_eol),
     }
 });
