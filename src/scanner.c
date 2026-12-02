@@ -583,7 +583,7 @@ static bool scan_interp_text(TSLexer *lexer, TextKind kind) {
         }
         if (c == '\\' && kind == TX_STRING) {
             lexer->advance(lexer, false);
-            if (lexer->lookahead != 0) lexer->advance(lexer, false);
+            if (lexer->lookahead != 0 && lexer->lookahead != '{') lexer->advance(lexer, false);
             consumed = true; lexer->mark_end(lexer); continue;
         }
         lexer->advance(lexer, false);

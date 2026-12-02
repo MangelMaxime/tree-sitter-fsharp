@@ -255,3 +255,24 @@ let three = $$$"""brace soup { } {{ }} {{{hole}}}"""
   (let_binding
     name: (identifier)
     body: (multidollar_string)))
+
+================================================================================
+Interpolation hole after a backslash
+================================================================================
+
+let path = $"{dir}\{file}.txt"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    name: (identifier)
+    body: (interpolated_string
+      (interpolation
+        (long_identifier
+          (identifier)))
+      (string_content)
+      (interpolation
+        (long_identifier
+          (identifier)))
+      (string_content))))
