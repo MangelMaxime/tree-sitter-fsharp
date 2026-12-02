@@ -22119,6 +22119,10 @@
     "named": false
   },
   {
+    "type": "while!",
+    "named": false
+  },
+  {
     "type": "wildcard_pattern",
     "named": true
   },

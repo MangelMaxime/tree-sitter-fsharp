@@ -84,7 +84,7 @@
   "if" "then" "else" "elif"
   "match" "with" "when"
   "try" "finally"
-  "for" "while" "to" "downto"
+  "for" "while" "while!" "to" "downto"
   "return" "return!"
   "yield" "yield!"
   "match!"

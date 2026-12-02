@@ -681,3 +681,27 @@ let q = query {
           (long_identifier
             (identifier)
             (identifier)))))))
+
+================================================================================
+CE while! loop
+================================================================================
+
+let p = task {
+    while! next () do
+        ()
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    name: (identifier)
+    body: (computation_expression
+      builder: (long_identifier
+        (identifier))
+      (while_expression
+        (application_expression
+          (long_identifier
+            (identifier))
+          (unit))
+        body: (unit)))))

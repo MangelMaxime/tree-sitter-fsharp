@@ -5,7 +5,7 @@
 
 ; Helix keeps every control keyword under @keyword.control.
 ["if" "then" "else" "elif" "match" "match!" "when"] @keyword.conditional
-["for" "while" "to" "downto"] @keyword.repeat
+["for" "while" "while!" "to" "downto"] @keyword.repeat
 ["return" "return!" "yield" "yield!"] @keyword.return
 (try_expression ["try" "with" "finally"] @keyword.exception)
 (match_expression "with" @keyword.conditional)

@@ -1778,10 +1778,10 @@ export default grammar({
 
         while_expression: $ => prec.right(PREC.IF_EXPR, choice(
             prec(2, seq(
-                "while", $._expression, "do",
+                choice("while", "while!"), $._expression, "do",
                 field('body', $._indented_or_inline_body), optional("done"),
             )),
-            prec(1, seq("while", $._expression, "do")),
+            prec(1, seq(choice("while", "while!"), $._expression, "do")),
         )),
 
         // CE_EXPR < APP_EXPR: `f { field = val }` is an application with a record argument.
