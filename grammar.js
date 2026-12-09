@@ -729,7 +729,7 @@ export default grammar({
         _union_case_core: $ => prec.right(seq(
             "|",
             repeat($.attribute),
-            field('name', $.identifier),
+            field('name', choice($.identifier, alias($._list_case_name, $.operator_name))),
             optional(choice(
                 seq("of", choice(
                     $.union_case_named_fields,
@@ -743,6 +743,8 @@ export default grammar({
 
         // Named and anonymous fields mix freely (`int * inProgress: bool`); at least one is named,
         // and the all-anonymous form goes through the `type_expression` branch of `union_case`.
+        _list_case_name: _ => seq("(", choice("[]", "::"), ")"),
+
         union_case_named_fields: $ => prec.dynamic(1, seq(
             repeat(seq(field('fields', $._union_field_type), "*")),
             prec.dynamic(2, alias($.labelled_type, $.union_case_field)),

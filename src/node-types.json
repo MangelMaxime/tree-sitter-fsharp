@@ -7001,6 +7001,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "operator_name",
+            "named": true
           }
         ]
       }
@@ -7642,6 +7646,10 @@
   },
   {
     "type": "[<",
+    "named": false
+  },
+  {
+    "type": "[]",
     "named": false
   },
   {

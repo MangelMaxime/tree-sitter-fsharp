@@ -1742,3 +1742,52 @@ type R4<'a> =
         (type_expression
           (long_identifier
             (identifier)))))))
+
+================================================================================
+List union cases named by operators
+================================================================================
+
+type List<'T> =
+    | ([]): 'T list
+    | (::): Head: 'T * Tail: 'T list -> 'T list
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_decl
+    (identifier)
+    (type_parameter_list
+      (type_parameter))
+    (union_type_defn
+      (union_case
+        (operator_name)
+        (type_expression
+          (postfix_type
+            (type_expression
+              (type_parameter))
+            (long_identifier
+              (identifier)))))
+      (union_case
+        (operator_name)
+        (type_expression
+          (function_type
+            (type_expression
+              (tuple_type
+                (type_expression
+                  (labelled_type
+                    (identifier)
+                    (type_parameter)))
+                (type_expression
+                  (postfix_type
+                    (type_expression
+                      (labelled_type
+                        (identifier)
+                        (type_parameter)))
+                    (long_identifier
+                      (identifier))))))
+            (type_expression
+              (postfix_type
+                (type_expression
+                  (type_parameter))
+                (long_identifier
+                  (identifier))))))))))

@@ -1,4 +1,3 @@
 # Parser benchmark baseline - regenerate with: ./build.sh bench --update-baseline
-# 469 files swept; 2 with errors; 6 error nodes
+# 469 files swept; 1 with errors; 3 error nodes
 3	fparsec/FParsec/Primitives.fsi
-3	fsharp/src/FSharp.Core/prim-types.fsi
