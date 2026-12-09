@@ -1773,7 +1773,8 @@ static Step boundary_infix_continuation(TSLexer *lexer, Ctx *top, uint32_t col, 
 
     // Leading `+`/`-`/`@` continue only in a layout body (brackets and arm-lists keep the newline
     // as a separator). Not `->`, `@"..."`, `@>`/`@@>`; `@@` followed by anything else is an operator.
-    if (!expr_strict && layoutish(top->sort) && (first == '+' || first == '-' || first == '@')) {
+    bool sign_strict = expr_strict && (top->par || col + 2 < top->col);
+    if (!sign_strict && layoutish(top->sort) && (first == '+' || first == '-' || first == '@')) {
         lexer->advance(lexer, true);
         int32_t c1 = lexer->lookahead;
         if (first == '+') return DECLINED;

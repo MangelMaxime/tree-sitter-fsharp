@@ -351,3 +351,43 @@ let f () =
             (long_identifier
               (identifier))))
         (int_literal)))))
+
+================================================================================
+Leading + and @ continue a body within the infix offside grace
+================================================================================
+
+let f () =
+    let lines =
+          [a]
+        @ b
+    let text = x
+             + y
+    lines
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (parameter
+      (unit))
+    (let_expression
+      (let_decl_indented
+        (identifier)
+        (binary_expression
+          (list_expression
+            (long_identifier
+              (identifier)))
+          (symbolic_op)
+          (long_identifier
+            (identifier))))
+      (let_expression
+        (let_decl_indented
+          (identifier)
+          (binary_expression
+            (long_identifier
+              (identifier))
+            (long_identifier
+              (identifier))))
+        (long_identifier
+          (identifier))))))
