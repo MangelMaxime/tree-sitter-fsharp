@@ -1893,3 +1893,33 @@ match path with
         (wildcard_pattern))
       (long_identifier
         (identifier)))))
+
+================================================================================
+Union case pattern ignoring every field
+================================================================================
+
+match x with
+| A (..) -> 1
+| B.C(..) -> 2
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (match_expression
+    (long_identifier
+      (identifier))
+    (match_arm
+      (pattern
+        (identifier_pattern
+          (long_identifier
+            (identifier))
+          (wildcard_pattern)))
+      (int_literal))
+    (match_arm
+      (pattern
+        (identifier_pattern
+          (long_identifier
+            (identifier)
+            (identifier))
+          (wildcard_pattern)))
+      (int_literal))))

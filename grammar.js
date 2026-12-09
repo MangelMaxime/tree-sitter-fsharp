@@ -2071,7 +2071,10 @@ export default grammar({
         identifier_pattern: $ => choice(
             $.long_identifier,
             prec.right(1, seq($.long_identifier, repeat1($._tuple_elem_pattern))),
+            seq($.long_identifier, alias($._all_fields_wildcard, $.wildcard_pattern)),
         ),
+
+        _all_fields_wildcard: _ => seq("(", "..", ")"),
 
         // The first element is a plain pattern so `(Some x)` / `(x: T)` stay tuple_pattern / typed_pattern.
         tuple_pattern: $ => seq(

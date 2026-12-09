@@ -1,5 +1,5 @@
 # Parser benchmark baseline - regenerate with: ./build.sh bench --update-baseline
-# 3966 files swept; 31 with errors; 187 error nodes
+# 3966 files swept; 30 with errors; 186 error nodes
 1	EasyBuild.FileSystemProvider/src/ProvidedTypes.fs
 2	FAKE/src/app/Fake.Core.Tasks/TaskRunner.fs
 7	FAKE/src/app/Fake.Runtime/CoreCache.fs
@@ -11,7 +11,6 @@
 5	FSharpPlus/src/FSharpPlus/Extensions/Array.fs
 2	FSharpPlus/src/FSharpPlus/Internals.fs
 3	Fable/src/Fable.Core/Fable.Core.Extensions.fs
-1	Fable/src/Fable.Transforms/Rust/AST/Rust.AST.Parser.fs
 2	Fable/src/fable-library-ts/BigInt/n.fs
 55	Fable/src/fcs-fable/codegen/pars.fs
 1	Fable/src/fcs-fable/service_slim.fs
