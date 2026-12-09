@@ -4048,3 +4048,23 @@ let n = (-.) 1. 2.
           (symbolic_op))
         (float_literal))
       (float_literal))))
+
+================================================================================
+Unit holding only a line comment
+================================================================================
+
+let f =
+    box
+        (
+            // nothing here (yet)
+        )
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (application_expression
+      (long_identifier
+        (identifier))
+      (unit))))

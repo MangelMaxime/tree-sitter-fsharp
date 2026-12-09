@@ -2670,7 +2670,7 @@ export default grammar({
 
         // F# reads `(` and `)` separated by whitespace, newlines or a block comment as the unit
         // literal, so that filler is part of the token instead of being absorbed as `extras`.
-        unit: _ => token(seq("(", repeat(choice(/\s/, /\(\*([^*]|\*+[^)*])*\*+\)/)), ")")),
+        unit: _ => token(seq("(", repeat(choice(/\s/, /\(\*([^*]|\*+[^)*])*\*+\)/, /\/\/[^\n\r]*[\n\r]/)), ")")),
 
         // `^1` in `arr[^1]`. Digits only: a bare `^` prefix would out-lex the `^a` type
         // parameter. Lexical prec -1 so the measure power `^` wins where it is valid.
