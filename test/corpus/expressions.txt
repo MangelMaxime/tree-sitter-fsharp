@@ -3731,23 +3731,23 @@ let ops = SignedIntegerUnaryOp g (~-) (~-) a
     (prefix_bang_expression
       (bang_op)
       (dot_expression
-        (long_identifier
-          (identifier)))
-      (dot_expression
+        (parenthesized_expression
+          (long_identifier
+            (identifier)))
         (identifier))))
   (let_binding
     (identifier)
     (address_of_expression
       (dot_expression
-        (typecast_expression
-          (application_expression
-            (long_identifier
-              (identifier))
-            (unit))
-          (type_expression
-            (long_identifier
-              (identifier)))))
-      (dot_expression
+        (parenthesized_expression
+          (typecast_expression
+            (application_expression
+              (long_identifier
+                (identifier))
+              (unit))
+            (type_expression
+              (long_identifier
+                (identifier)))))
         (identifier))))
   (let_binding
     (identifier)
@@ -3989,3 +3989,35 @@ let b = f().X < 3
           (unit))
         (identifier))
       (int_literal))))
+
+================================================================================
+Prefix operator on a typeof member chain
+================================================================================
+
+let m = !!typeof<A>.FullName
+let n = !!(a).B.C
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (prefix_bang_expression
+      (bang_op)
+      (dot_expression
+        (type_keyword_expression
+          (type_intrinsic)
+          (type_expression
+            (long_identifier
+              (identifier))))
+        (identifier))))
+  (let_binding
+    (identifier)
+    (prefix_bang_expression
+      (bang_op)
+      (dot_expression
+        (parenthesized_expression
+          (long_identifier
+            (identifier)))
+        (identifier)
+        (identifier)))))

@@ -1128,8 +1128,14 @@ export default grammar({
         // Not `dot_expression` itself: its application object would let `!! 1 m` shift into an application and die.
         _prefix_operand: $ => choice(
             $._simple_expression,
-            prec(1, alias(seq($.parenthesized_expression, repeat1(seq(".", $.identifier))), $.dot_expression)),
+            $.type_keyword_expression,
+            alias($._prefix_dot_chain, $.dot_expression),
         ),
+
+        _prefix_dot_chain: $ => prec(1, seq(
+            choice($.parenthesized_expression, $.type_keyword_expression),
+            repeat1(seq(".", $.identifier)),
+        )),
 
         // A `!`-led prefix operator (`!! "*.fs"`) binds tighter than application: `!! 1 m` is `((!!) 1) m`.
         prefix_bang_expression: $ => prec(PREC.PREFIX_EXPR, seq(field('operator', $.bang_op), $._prefix_operand)),

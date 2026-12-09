@@ -5591,40 +5591,57 @@
           "name": "_simple_expression"
         },
         {
-          "type": "PREC",
-          "value": 1,
+          "type": "SYMBOL",
+          "name": "type_keyword_expression"
+        },
+        {
+          "type": "ALIAS",
           "content": {
-            "type": "ALIAS",
+            "type": "SYMBOL",
+            "name": "_prefix_dot_chain"
+          },
+          "named": true,
+          "value": "dot_expression"
+        }
+      ]
+    },
+    "_prefix_dot_chain": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "parenthesized_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "type_keyword_expression"
+              }
+            ]
+          },
+          {
+            "type": "REPEAT1",
             "content": {
               "type": "SEQ",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "parenthesized_expression"
+                  "type": "STRING",
+                  "value": "."
                 },
                 {
-                  "type": "REPEAT1",
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "STRING",
-                        "value": "."
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "identifier"
-                      }
-                    ]
-                  }
+                  "type": "SYMBOL",
+                  "name": "identifier"
                 }
               ]
-            },
-            "named": true,
-            "value": "dot_expression"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     "prefix_bang_expression": {
       "type": "PREC",
