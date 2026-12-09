@@ -336,3 +336,47 @@ let a = [|
               (long_identifier
                 (identifier))))
           (int_literal))))))
+
+================================================================================
+Arm with a missing body followed by an arm binding a literal-suffix name
+================================================================================
+
+let describe p =
+    match p with
+    | :? Exception ->
+    | n -> "test"
+
+type Shape =
+    | Circle of radius: float
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (parameter
+      (identifier))
+    (match_expression
+      (long_identifier
+        (identifier))
+      (match_arm
+        (pattern
+          (type_check_pattern
+            (long_identifier
+              (identifier))))
+        (ERROR)
+        (binary_expression
+          (long_identifier
+            (identifier))
+          (symbolic_op)
+          (string_literal)))))
+  (type_decl
+    (identifier)
+    (union_type_defn
+      (union_case
+        (identifier)
+        (union_case_named_fields
+          (union_case_field
+            (identifier)
+            (long_identifier
+              (identifier))))))))

@@ -2487,37 +2487,34 @@ export default grammar({
                 ),
             ),
 
-        _int: _ => token(/[0-9][0-9_]*/),
-        _hex: _ => token(seq(choice("0x", "0X"), /[0-9a-fA-F_]+/)),
-        _oct: _ => token(seq(choice("0o", "0O"), /[0-7_]+/)),
-        _bin: _ => token(seq(choice("0b", "0B"), /[01_]+/)),
-
         // `m`/`M`/`f`/`F` are integer suffixes too: `3f` and `42m` are dot-less float / decimal
-        // literals. `lf`/`LF` come first so longest-match beats the single-char `l`/`L`.
-        _int_suffix: _ => token.immediate(choice("lf", "LF", "uy", "us", "uL", "UL", "Ul", "ul", "un", "u", "y", "s", "l", "L", "n", "I", "m", "M", "f", "F", "Q", "R", "Z", "N", "G")),   // user-defined literal suffixes
-        _float_suffix: _ => token.immediate(choice("f", "F", "m", "M")),
-
-        int_literal: $ => seq(
-            choice($._hex, $._oct, $._bin, $._int),
-            optional($._int_suffix),
-        ),
+        // literals. A standalone suffix token would beat `identifier` (`n`, `f`) in error recovery.
+        int_literal: _ => token(seq(
+            choice(
+                /[0-9][0-9_]*/,
+                seq(choice("0x", "0X"), /[0-9a-fA-F_]+/),
+                seq(choice("0o", "0O"), /[0-7_]+/),
+                seq(choice("0b", "0B"), /[01_]+/),
+            ),
+            optional(choice("lf", "LF", "uy", "us", "uL", "UL", "Ul", "ul", "un", "u", "y", "s", "l", "L", "n", "I", "m", "M", "f", "F", "Q", "R", "Z", "N", "G")),
+        )),
 
         // `1..10` must lex as `int .. int`, not `float(1.) . int(10)`: the dot-then-exponent
         // form (`180.e5`) requires an `[eE]` after the dot, which `..` never has.
-        float_literal: $ => seq(
-            choice(
-                token(seq(/[0-9][0-9_]*/, ".", /[0-9][0-9_]*/, optional(seq(/[eE]/, optional(/[+-]/), /[0-9]+/)))),
-                token(seq(/[0-9][0-9_]*/, ".", /[eE]/, optional(/[+-]/), /[0-9]+/)),
-                token(seq(/[0-9]+/, /[eE]/, optional(/[+-]/), /[0-9]+/)),
-                $._float_trailing_dot,
-            ),
-            optional($._float_suffix),
+        float_literal: $ => choice(
+            token(seq(
+                choice(
+                    seq(/[0-9][0-9_]*/, ".", /[0-9][0-9_]*/, optional(seq(/[eE]/, optional(/[+-]/), /[0-9]+/))),
+                    seq(/[0-9][0-9_]*/, ".", /[eE]/, optional(/[+-]/), /[0-9]+/),
+                    seq(/[0-9]+/, /[eE]/, optional(/[+-]/), /[0-9]+/),
+                ),
+                optional(/[fFmM]/),
+            )),
+            $._float_trailing_dot,
         ),
 
-        // `'F'B` is a `byte` literal; the suffix is an immediate token.
-        char_literal: $ => seq($._char_content, optional($._char_byte_suffix)),
-
-        _char_content: _ => token(
+        // `'F'B` is a `byte` literal.
+        char_literal: _ => token(
             seq(
                 "'",
                 choice(
@@ -2532,12 +2529,11 @@ export default grammar({
                     )),
                 ),
                 "'",
+                optional("B"),
             )
         ),
 
-        _char_byte_suffix: _ => token.immediate("B"),
-
-        _string_content: _ => token(
+        string_literal: _ => token(
             seq(
                 '"',
                 repeat(choice(
@@ -2557,14 +2553,16 @@ export default grammar({
                     )),
                 )),
                 '"',
+                optional("B"),
             )
         ),
 
-        _verbatim_string_content: _ => token(
+        verbatim_string: _ => token(
             seq(
                 '@"',
                 repeat(choice(/[^"]+/, '""')),
                 '"',
+                optional("B"),
             )
         ),
 
@@ -2580,12 +2578,6 @@ export default grammar({
         // Printf-style format prefix `%[flags][width][.precision]conv{`. The trailing
         // `{` is required so `100% done` (no following `{`) doesn't match.
         _printf_format: _ => token.immediate(/%[-+ #0]*[0-9]*(?:\.[0-9]+)?[A-Za-z]\{/),
-
-        _string_byte_suffix: _ => token.immediate("B"),
-
-        string_literal: $ => seq($._string_content, optional($._string_byte_suffix)),
-
-        verbatim_string: $ => seq($._verbatim_string_content, optional($._string_byte_suffix)),
 
         // F# has no byte suffix on triple-quoted strings.
         triple_quoted_string: _ => token(

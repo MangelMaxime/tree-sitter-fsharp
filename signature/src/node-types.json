@@ -3363,11 +3363,6 @@
     }
   },
   {
-    "type": "char_literal",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "class_type_defn",
     "named": true,
     "fields": {},
@@ -7834,11 +7829,6 @@
         }
       ]
     }
-  },
-  {
-    "type": "int_literal",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "interface_impl",
@@ -17270,11 +17260,6 @@
     "fields": {}
   },
   {
-    "type": "string_literal",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "struct_anonymous_record_expression",
     "named": true,
     "fields": {},
@@ -21300,11 +21285,6 @@
     }
   },
   {
-    "type": "verbatim_string",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "while_expression",
     "named": true,
     "fields": {
@@ -21959,10 +21939,6 @@
     "named": false
   },
   {
-    "type": "B",
-    "named": false
-  },
-  {
     "type": "[",
     "named": false
   },
@@ -22023,6 +21999,10 @@
     "type": "block_doc_comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "char_literal",
+    "named": true
   },
   {
     "type": "class",
@@ -22156,6 +22136,10 @@
   {
     "type": "inline",
     "named": false
+  },
+  {
+    "type": "int_literal",
+    "named": true
   },
   {
     "type": "interface",
@@ -22326,6 +22310,10 @@
     "named": false
   },
   {
+    "type": "string_literal",
+    "named": true
+  },
+  {
     "type": "struct",
     "named": false
   },
@@ -22384,6 +22372,10 @@
   {
     "type": "val",
     "named": false
+  },
+  {
+    "type": "verbatim_string",
+    "named": true
   },
   {
     "type": "when",

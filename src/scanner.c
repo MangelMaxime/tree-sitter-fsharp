@@ -478,6 +478,10 @@ static bool scan_trailing_dot_float(TSLexer *lexer) {
     int32_t after = lexer->lookahead;
     if (after == '.' || is_digit(after) || after == 'e' || after == 'E') return false;
     lexer->mark_end(lexer);
+    if (after == 'f' || after == 'F' || after == 'm' || after == 'M') {
+        lexer->advance(lexer, false);
+        if (!is_ident_char(lexer->lookahead)) lexer->mark_end(lexer);
+    }
     lexer->result_symbol = FLOAT_TRAILING_DOT;
     return true;
 }
