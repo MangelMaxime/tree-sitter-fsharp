@@ -390,6 +390,7 @@ export default grammar({
             "type",
             repeat($.attribute),
             optional($.access_modifier),
+            optional($.prefix_type_parameters),
             field('name', $.type_extension_name),
             optional($.type_parameter_list),
             "with",

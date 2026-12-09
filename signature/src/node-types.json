@@ -19040,6 +19040,10 @@
           "named": true
         },
         {
+          "type": "prefix_type_parameters",
+          "named": true
+        },
+        {
           "type": "secondary_constructor",
           "named": true
         },

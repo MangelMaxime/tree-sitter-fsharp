@@ -623,3 +623,27 @@ let h x = g ((^a or ^b): (static member M: ^a -> int) x)
                 (identifier)))))
         (long_identifier
           (identifier))))))
+
+================================================================================
+Type extension with postfix type parameters
+================================================================================
+
+type 'T list with
+    member x.Head2: int = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_extension
+    (prefix_type_parameters
+      (type_parameter))
+    (type_extension_name
+      (identifier))
+    (member_defn
+      (member_self_ident
+        (identifier))
+      (identifier)
+      (type_expression
+        (long_identifier
+          (identifier)))
+      (int_literal))))
