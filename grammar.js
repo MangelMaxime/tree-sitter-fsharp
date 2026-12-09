@@ -442,10 +442,16 @@ export default grammar({
                 $.tuple_param,
                 // Redundant parens only after a comma: a parenthesised first element
                 // collides with the curried `(ident: type)` parameter form.
-                repeat(seq(",", choice($.tuple_param, seq("(", $.tuple_param, ")")))),
+                repeat(seq(",", choice(
+                    $.tuple_param,
+                    seq("(", $.tuple_param, ")"),
+                    alias($._nested_tuple_params, $.tuple_params),
+                ))),
             )),
             ")",
         ),
+
+        _nested_tuple_params: $ => seq("(", $.tuple_param, repeat1(seq(",", $.tuple_param)), ")"),
 
         // `_ctor_attr` is emitted only when `[<...>]+` is immediately followed by `(`,
         // so a standalone attribute on the next declaration is not grabbed.

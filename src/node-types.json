@@ -6018,6 +6018,10 @@
         {
           "type": "tuple_param",
           "named": true
+        },
+        {
+          "type": "tuple_params",
+          "named": true
         }
       ]
     }

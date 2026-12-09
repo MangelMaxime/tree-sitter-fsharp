@@ -1354,6 +1354,15 @@
                                 "value": ")"
                               }
                             ]
+                          },
+                          {
+                            "type": "ALIAS",
+                            "content": {
+                              "type": "SYMBOL",
+                              "name": "_nested_tuple_params"
+                            },
+                            "named": true,
+                            "value": "tuple_params"
                           }
                         ]
                       }
@@ -1366,6 +1375,39 @@
               "type": "BLANK"
             }
           ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "_nested_tuple_params": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tuple_param"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "tuple_param"
+              }
+            ]
+          }
         },
         {
           "type": "STRING",

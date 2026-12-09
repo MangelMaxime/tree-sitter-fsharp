@@ -779,3 +779,39 @@ let g () =
               (identifier)))
           (null_literal))
         (unit)))))
+
+================================================================================
+Parenthesised group of typed parameters inside a tuple parameter
+================================================================================
+
+let f (a: int, (x: int, y: int), m: int) = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (parameter
+      (tuple_params
+        (tuple_param
+          (identifier)
+          (type_expression
+            (long_identifier
+              (identifier))))
+        (tuple_params
+          (tuple_param
+            (identifier)
+            (type_expression
+              (long_identifier
+                (identifier))))
+          (tuple_param
+            (identifier)
+            (type_expression
+              (long_identifier
+                (identifier)))))
+        (tuple_param
+          (identifier)
+          (type_expression
+            (long_identifier
+              (identifier))))))
+    (int_literal)))
