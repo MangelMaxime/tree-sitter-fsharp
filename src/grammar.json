@@ -7001,8 +7001,17 @@
           "name": "_bracket_open"
         },
         {
-          "type": "SYMBOL",
-          "name": "_expression"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_expression"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "type_ascription_expression"
+            }
+          ]
         },
         {
           "type": "REPEAT",
@@ -7026,8 +7035,17 @@
                   ]
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "_expression"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_expression"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "type_ascription_expression"
+                    }
+                  ]
                 }
               ]
             }
@@ -7064,8 +7082,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_expression"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_expression"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "type_ascription_expression"
+            }
+          ]
         },
         {
           "type": "REPEAT",
@@ -7080,8 +7107,17 @@
                   "value": ";"
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "_expression"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_expression"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "type_ascription_expression"
+                    }
+                  ]
                 }
               ]
             }
@@ -16131,6 +16167,10 @@
     [
       "sequence_expression",
       "_token"
+    ],
+    [
+      "sequence_expression",
+      "type_ascription_expression"
     ],
     [
       "module_decl",

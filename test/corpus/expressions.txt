@@ -3917,3 +3917,40 @@ let c = {| ...r1; B = 2 |}
         (long_identifier
           (identifier))
         (int_literal)))))
+
+================================================================================
+Type ascription on a list element
+================================================================================
+
+let xs = [ b: T ]
+let ys = [ for b in bs -> { Range = b }: Spec ]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (list_expression
+      (type_ascription_expression
+        (long_identifier
+          (identifier))
+        (type_expression
+          (long_identifier
+            (identifier))))))
+  (let_binding
+    (identifier)
+    (list_expression
+      (type_ascription_expression
+        (for_expression
+          (identifier)
+          (long_identifier
+            (identifier))
+          (record_expression
+            (record_field
+              (long_identifier
+                (identifier))
+              (long_identifier
+                (identifier)))))
+        (type_expression
+          (long_identifier
+            (identifier)))))))

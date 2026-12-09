@@ -1,6 +1,6 @@
 # Parser benchmark baseline - regenerate with: ./build.sh bench --update-baseline
-# 3966 files swept; 43 with errors; 479 error nodes
-249	EasyBuild.FileSystemProvider/src/ProvidedTypes.fs
+# 3966 files swept; 41 with errors; 423 error nodes
+195	EasyBuild.FileSystemProvider/src/ProvidedTypes.fs
 1	FAKE/src/app/Fake.Core.String/FakePrintf.fs
 2	FAKE/src/app/Fake.Core.Tasks/TaskRunner.fs
 7	FAKE/src/app/Fake.Runtime/CoreCache.fs
@@ -19,7 +19,6 @@
 2	Fable/src/fable-library-ts/BigInt/n.fs
 55	Fable/src/fcs-fable/codegen/pars.fs
 1	Fable/src/fcs-fable/service_slim.fs
-1	Fable/src/fcs-fable/src/Compiler/AbstractIL/ilread.fs
 1	Fable/src/fcs-fable/src/Compiler/Checking/Expressions/CheckExpressions.fs
 11	Fable/src/fcs-fable/src/Compiler/Facilities/prim-parsing.fs
 2	Fable/src/fcs-fable/src/Compiler/Optimize/Optimizer.fs
@@ -37,7 +36,6 @@
 7	Paket/src/Paket.Core/PaketConfigFiles/ProjectFile.fs
 2	Paket/src/Paket.Core/PaketConfigFiles/SolutionFile.fs
 3	fparsec/FParsec/Primitives.fs
-1	fsharp/src/Compiler/AbstractIL/ilread.fs
 10	fsharp/src/Compiler/Driver/GraphChecking/FileContentMapping.fs
 1	fsharp/src/Compiler/TypedTree/TypedTreeOps.Attributes.fs
 1	fsharp/src/FSharp.Core/async.fs

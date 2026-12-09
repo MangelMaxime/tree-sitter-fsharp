@@ -179,6 +179,8 @@ export default grammar({
         [$.union_case_named_fields, $.type_expression],
         // `expr ;`: the `;` continues a sequence_expression or terminates the statement.
         [$.sequence_expression, $._token],
+        // `[a; b: T]`: the ascription types the element `b` or the sequence `a; b`.
+        [$.sequence_expression, $.type_ascription_expression],
         // A leading `///` doc: decoration of the following declaration vs a standalone doc.
         [$.module_decl, $.type_decl, $.type_extension, $.let_binding, $.exception_decl, $.val_field, $._token],
         // The same fork inside a class body.
@@ -1300,9 +1302,9 @@ export default grammar({
             optional(seq($._expression, repeat(seq(",", $._expression)))),
         ), ")"),
 
-        _block_elements: $ => seq($._bracket_open, $._expression, repeat(prec(PREC.PAREN_EXPR, seq(choice(";", $._bracket_semi), $._expression))), optional(choice(";", $._bracket_semi)), $._bracket_close),
+        _block_elements: $ => seq($._bracket_open, choice($._expression, $.type_ascription_expression), repeat(prec(PREC.PAREN_EXPR, seq(choice(";", $._bracket_semi), choice($._expression, $.type_ascription_expression)))), optional(choice(";", $._bracket_semi)), $._bracket_close),
 
-        _inline_elements: $ => seq($._expression, repeat(prec(PREC.PAREN_EXPR, seq(";", $._expression))), optional(prec(PREC.PAREN_EXPR, ";"))),
+        _inline_elements: $ => seq(choice($._expression, $.type_ascription_expression), repeat(prec(PREC.PAREN_EXPR, seq(";", choice($._expression, $.type_ascription_expression)))), optional(prec(PREC.PAREN_EXPR, ";"))),
 
         _with_members: $ => choice($._class_body_block, $._class_body_member),
 
