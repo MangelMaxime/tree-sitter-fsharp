@@ -3954,3 +3954,38 @@ let ys = [ for b in bs -> { Range = b }: Spec ]
         (type_expression
           (long_identifier
             (identifier)))))))
+
+================================================================================
+Type arguments on a member of a call result
+================================================================================
+
+let d = P().Build<'T>(fmt)
+let b = f().X < 3
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (application_expression
+      (dot_expression
+        (application_expression
+          (long_identifier
+            (identifier))
+          (unit))
+        (identifier)
+        (type_expression
+          (type_parameter)))
+      (parenthesized_expression
+        (long_identifier
+          (identifier)))))
+  (let_binding
+    (identifier)
+    (binary_expression
+      (dot_expression
+        (application_expression
+          (long_identifier
+            (identifier))
+          (unit))
+        (identifier))
+      (int_literal))))

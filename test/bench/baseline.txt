@@ -1,7 +1,6 @@
 # Parser benchmark baseline - regenerate with: ./build.sh bench --update-baseline
-# 3966 files swept; 39 with errors; 417 error nodes
+# 3966 files swept; 36 with errors; 414 error nodes
 195	EasyBuild.FileSystemProvider/src/ProvidedTypes.fs
-1	FAKE/src/app/Fake.Core.String/FakePrintf.fs
 2	FAKE/src/app/Fake.Core.Tasks/TaskRunner.fs
 7	FAKE/src/app/Fake.Runtime/CoreCache.fs
 29	FAKE/src/app/Fake.Runtime/YaafFSharpScripting.fs
@@ -28,7 +27,6 @@
 1	Fable/tests/Python/Misc/Aether.fs
 1	Fable/tests/Rust/tests/common/Aether.fs
 6	FsCheck/src/FsCheck/Runner.fs
-1	FsCheck/tests/FsCheck.Test/TypeClass.fs
 3	FsToolkit.ErrorHandling/src/FsToolkit.ErrorHandling/Nullness.fs
 1	Hopac/Libs/Hopac/Stream.fs
 7	Paket/src/Paket.Core/PaketConfigFiles/ProjectFile.fs
@@ -36,6 +34,5 @@
 3	fparsec/FParsec/Primitives.fs
 10	fsharp/src/Compiler/Driver/GraphChecking/FileContentMapping.fs
 1	fsharp/src/Compiler/TypedTree/TypedTreeOps.Attributes.fs
-1	fsharp/src/FSharp.Core/async.fs
 12	fsharp/src/FSharp.Core/prim-types.fs
 4	fsharp/src/FSharp.Core/quotations.fs

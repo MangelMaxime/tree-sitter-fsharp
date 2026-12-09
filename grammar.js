@@ -207,6 +207,8 @@ export default grammar({
         // `expr <`: a type_application_expression (`Map.empty<string, int>`) or a `<` comparison.
         [$.type_application_expression, $._expression],
         [$.type_application_expression, $._simple_expression],
+        // `f().M<T>(x)`: type arguments on the member, or a `<` comparison.
+        [$.dot_expression],
         // `( x` in a pattern: tuple_pattern or tuple_typed_first_pattern (`x: type` first).
         [$.pattern, $.tuple_typed_pattern],
         [$.identifier_pattern, $.tuple_typed_pattern],
@@ -1496,6 +1498,7 @@ export default grammar({
             field('object', $._dot_object),
             ".",
             field('member', choice($.identifier, $.int_literal)),   // `.1`: tuple item (`cons.( :: ).1`)
+            optional(prec.dynamic(1, seq("<", $.type_expression, repeat(seq(",", $.type_expression)), ">"))),
         )),
 
         // `token.immediate("?")` keeps `obj?member` distinct from an `optional_named_arg` (`f ?name = x`).
