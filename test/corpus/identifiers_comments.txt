@@ -528,3 +528,20 @@ type F =
         (type_expression
           (long_identifier
             (identifier)))))))
+
+================================================================================
+An operator (*) inside a block comment does not nest
+================================================================================
+
+(*
+let a = (*)
+*)
+let b = ()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_comment)
+  (let_binding
+    (identifier)
+    (unit)))

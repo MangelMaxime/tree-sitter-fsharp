@@ -259,7 +259,11 @@ static bool skip_comment_body(TSLexer *lexer, bool skip) {
         if (c == 0) return false;
         if (c == '(') {
             lexer->advance(lexer, skip);
-            if (lexer->lookahead == '*') { depth++; lexer->advance(lexer, skip); }
+            if (lexer->lookahead == '*') {
+                lexer->advance(lexer, skip);
+                if (lexer->lookahead == ')') lexer->advance(lexer, skip);   // FSC: `(*)` in a comment does not nest
+                else depth++;
+            }
         } else if (c == '*') {
             lexer->advance(lexer, skip);
             if (lexer->lookahead == ')') { depth--; lexer->advance(lexer, skip); }
