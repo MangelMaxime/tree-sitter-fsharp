@@ -1827,6 +1827,7 @@ static Step boundary_bracket(Scanner *s, TSLexer *lexer, const bool *valid, Ctx 
 static Step boundary_match(Scanner *s, TSLexer *lexer, const bool *valid, Ctx *top, uint32_t col, int32_t first, bool bar_arm, int32_t bar_c1) {
     // `|]` / `|}` on its own line is the bracket closer, never an arm.
     if (valid[MATCH_END] && first == '|' && (bar_c1 == ']' || bar_c1 == '}')) { return close_top(s, lexer, MATCH_END); }
+    if (valid[MATCH_END] && (first == ')' || is_close_bracket(first))) { return close_top(s, lexer, MATCH_END); }
     // A `|` exactly two columns left of the arm column is a continuation arm whose pattern
     // aligns with an inline first arm's pattern (`function Cons (_, i) -> a`\n`         | Nil -> b`).
     if (valid[MATCH_END] && (col < top->col || (col == top->col && !bar_arm)) &&

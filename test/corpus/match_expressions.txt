@@ -380,3 +380,35 @@ type Shape =
             (identifier)
             (long_identifier
               (identifier))))))))
+
+================================================================================
+Own-line closing paren deeper than the match arms closes the match
+================================================================================
+
+let c =
+    f (fun l ->
+        match a with
+        | x -> 1
+                )
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (application_expression
+      (long_identifier
+        (identifier))
+      (parenthesized_expression
+        (lambda_expression
+          (parameter
+            (identifier))
+          (match_expression
+            (long_identifier
+              (identifier))
+            (match_arm
+              (pattern
+                (identifier_pattern
+                  (long_identifier
+                    (identifier))))
+              (int_literal))))))))
