@@ -1016,7 +1016,7 @@ export default grammar({
         // and active-pattern `(| ...)` openers.
         _value_operator_name: $ => seq(
             "(",
-            choice($.symbolic_op, $.bang_op, "+", "-", "*", "/", "%", "=", "<", ">",
+            choice($.symbolic_op, $.bang_op, $._prefix_dot_op, "+", "-", "*", "/", "%", "=", "<", ">",
                 "$", "?",
                 "~~~"),
             ")",
@@ -1117,10 +1117,12 @@ export default grammar({
         unary_expression: $ => prec(PREC.PREFIX_EXPR, seq(
             // `!` is not here: it binds tighter than application (`deref_expression`), these do not
             // (`f - x` is a subtraction). Lexical prec -1: in `(~-)` the operator_name's symbolic_op must win.
-            choice("not", "~~~", "-", "+", "%%", "%",
+            choice("not", "~~~", "-", "+", "%%", "%", $._prefix_dot_op,
                    alias(token(prec(-1, /~[!$%&*+\-.\/<=>?@^|~]+/)), $.symbolic_op)),
             $._expression,
         )),
+
+        _prefix_dot_op: $ => alias(choice("-.", "+."), $.symbolic_op),
 
         // `f !cell` is `f (!cell)`: deref binds tighter than application.
         deref_expression: $ => prec(PREC.PREFIX_EXPR, seq("!", $._prefix_operand)),
@@ -1269,6 +1271,7 @@ export default grammar({
             choice(
                 $.symbolic_op,
                 $.bang_op,
+                $._prefix_dot_op,
                 "+", "-", "*", "/", "%",
                 "=", "<", ">",
                 "&", "|", "^",

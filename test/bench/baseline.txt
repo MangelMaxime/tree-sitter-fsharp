@@ -1,11 +1,10 @@
 # Parser benchmark baseline - regenerate with: ./build.sh bench --update-baseline
-# 3966 files swept; 30 with errors; 186 error nodes
+# 3966 files swept; 29 with errors; 185 error nodes
 1	EasyBuild.FileSystemProvider/src/ProvidedTypes.fs
 2	FAKE/src/app/Fake.Core.Tasks/TaskRunner.fs
 7	FAKE/src/app/Fake.Runtime/CoreCache.fs
 29	FAKE/src/app/Fake.Runtime/YaafFSharpScripting.fs
 3	FAKE/src/legacy/FakeLib/TaskRunnerHelper.fs
-1	FSharpPlus/docsrc/content/abstraction-applicative.fsx
 2	FSharpPlus/src/FSharpPlus/Data/Cont.fs
 4	FSharpPlus/src/FSharpPlus/Data/Validation.fs
 5	FSharpPlus/src/FSharpPlus/Extensions/Array.fs

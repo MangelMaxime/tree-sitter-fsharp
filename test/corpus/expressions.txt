@@ -4021,3 +4021,30 @@ let n = !!(a).B.C
             (identifier)))
         (identifier)
         (identifier)))))
+
+================================================================================
+Float prefix operators
+================================================================================
+
+let m = -.[1; 2; 3]
+let n = (-.) 1. 2.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (unary_expression
+      (symbolic_op)
+      (list_expression
+        (int_literal)
+        (int_literal)
+        (int_literal))))
+  (let_binding
+    (identifier)
+    (application_expression
+      (operator_application
+        (operator_name
+          (symbolic_op))
+        (float_literal))
+      (float_literal))))

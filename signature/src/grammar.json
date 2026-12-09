@@ -4637,6 +4637,10 @@
               "name": "bang_op"
             },
             {
+              "type": "SYMBOL",
+              "name": "_prefix_dot_op"
+            },
+            {
               "type": "STRING",
               "value": "+"
             },
@@ -5542,6 +5546,10 @@
                 "value": "%"
               },
               {
+                "type": "SYMBOL",
+                "name": "_prefix_dot_op"
+              },
+              {
                 "type": "ALIAS",
                 "content": {
                   "type": "TOKEN",
@@ -5565,6 +5573,24 @@
           }
         ]
       }
+    },
+    "_prefix_dot_op": {
+      "type": "ALIAS",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "-."
+          },
+          {
+            "type": "STRING",
+            "value": "+."
+          }
+        ]
+      },
+      "named": true,
+      "value": "symbolic_op"
     },
     "deref_expression": {
       "type": "PREC",
@@ -6412,6 +6438,10 @@
             {
               "type": "SYMBOL",
               "name": "bang_op"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_prefix_dot_op"
             },
             {
               "type": "STRING",
