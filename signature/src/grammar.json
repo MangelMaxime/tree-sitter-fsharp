@@ -6524,6 +6524,15 @@
               "value": "*"
             },
             {
+              "type": "ALIAS",
+              "content": {
+                "type": "STRING",
+                "value": ".."
+              },
+              "named": true,
+              "value": "symbolic_op"
+            },
+            {
               "type": "SEQ",
               "members": [
                 {

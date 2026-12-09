@@ -1279,6 +1279,7 @@ export default grammar({
                 "$", "~", "!", "?",
                 "~~~",   // the string token out-lexes symbolic_op's regex at equal length
                 "*",     // `( * )`: spaced to dodge the `(*` comment opener
+                alias("..", $.symbolic_op),
                 seq("..", ".."),            // `(.. ..)` stepped range
                 seq(".", $.unit),           // `(.())` custom indexer
                 seq(".", $.unit, "<-"),     // `(.()<-)` custom indexed setter

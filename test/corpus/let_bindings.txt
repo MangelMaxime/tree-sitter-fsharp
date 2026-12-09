@@ -815,3 +815,22 @@ let f (a: int, (x: int, y: int), m: int) = 1
             (long_identifier
               (identifier))))))
     (int_literal)))
+
+================================================================================
+Range operator definition
+================================================================================
+
+let inline (..) a b = a
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (operator_name
+      (symbolic_op))
+    (parameter
+      (identifier))
+    (parameter
+      (identifier))
+    (long_identifier
+      (identifier))))
