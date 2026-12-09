@@ -9226,7 +9226,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "type_parameter"
+                "name": "_srtp_type_parameter"
               },
               {
                 "type": "STRING",
@@ -9269,7 +9269,7 @@
                     "members": [
                       {
                         "type": "SYMBOL",
-                        "name": "type_parameter"
+                        "name": "_srtp_type_parameter"
                       },
                       {
                         "type": "REPEAT",
@@ -9344,6 +9344,45 @@
           }
         ]
       }
+    },
+    "_srtp_type_parameter": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "type_parameter"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "^"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "[a-zA-Z_][a-zA-Z0-9_']*"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "``[^`\\n\\r\\t]+``"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "named": true,
+          "value": "type_parameter"
+        }
+      ]
     },
     "nameof_expression": {
       "type": "CHOICE",

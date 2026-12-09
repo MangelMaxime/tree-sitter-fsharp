@@ -573,3 +573,53 @@ type T =
             (identifier))
           value: (long_identifier
             (identifier)))))))
+
+================================================================================
+SRTP call with a caret type parameter as a function argument
+================================================================================
+
+let f x = g (^X: (static member M: ^X -> int) x)
+let h x = g ((^a or ^b): (static member M: ^a -> int) x)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (parameter
+      (identifier))
+    (application_expression
+      (long_identifier
+        (identifier))
+      (srtp_call_expression
+        (type_parameter)
+        (identifier)
+        (type_expression
+          (function_type
+            (type_expression
+              (type_parameter))
+            (type_expression
+              (long_identifier
+                (identifier)))))
+        (long_identifier
+          (identifier)))))
+  (let_binding
+    (identifier)
+    (parameter
+      (identifier))
+    (application_expression
+      (long_identifier
+        (identifier))
+      (srtp_call_expression
+        (type_parameter)
+        (type_parameter)
+        (identifier)
+        (type_expression
+          (function_type
+            (type_expression
+              (type_parameter))
+            (type_expression
+              (long_identifier
+                (identifier)))))
+        (long_identifier
+          (identifier))))))

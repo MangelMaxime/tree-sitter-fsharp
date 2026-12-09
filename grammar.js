@@ -1606,7 +1606,7 @@ export default grammar({
         srtp_call_expression: $ => prec(PREC.PAREN_EXPR, choice(
             seq(
                 "(",
-                $.type_parameter,
+                $._srtp_type_parameter,
                 ":",
                 $._srtp_member_sig,
                 field('argument', $._expression),
@@ -1618,7 +1618,7 @@ export default grammar({
                 "(",
                 // A parenthesised identifier needs an `or`: `((float) x)` is an ordinary application.
                 choice(
-                    seq($.type_parameter, repeat(seq("or", $._srtp_term))),
+                    seq($._srtp_type_parameter, repeat(seq("or", $._srtp_term))),
                     seq($.long_identifier, repeat1(seq("or", $._srtp_term))),
                 ),
                 ")",
@@ -1628,6 +1628,12 @@ export default grammar({
                 ")",
             ),
         )),
+
+        // `g (^T: ...)`: `type_parameter` is prec(-1), so a bare `^` (`g (^)`) out-lexes it here.
+        _srtp_type_parameter: $ => choice(
+            $.type_parameter,
+            alias(token(seq("^", choice(/[a-zA-Z_][a-zA-Z0-9_']*/, /``[^`\n\r\t]+``/))), $.type_parameter),
+        ),
 
         nameof_expression: $ => choice(
             seq("nameof", $._simple_expression),
