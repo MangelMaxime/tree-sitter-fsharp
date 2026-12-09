@@ -1,31 +1,31 @@
 {
   "coverage_bench": {
     "files": 3966,
-    "failing": 50,
-    "clean_pct": 98.74
+    "failing": 27,
+    "clean_pct": 99.32
   },
   "coverage_dotnet_valid": {
     "files": 3430,
-    "failing": 83,
-    "clean_pct": 97.58
+    "failing": 74,
+    "clean_pct": 97.84
   },
   "rejection_recall": {
     "files": 47,
-    "flagged": 26,
-    "recall_pct": 55.32
+    "flagged": 27,
+    "recall_pct": 57.45
   },
   "rejection_false_positive": {
     "files": 373,
-    "flagged": 31,
-    "fp_pct": 8.31
+    "flagged": 32,
+    "fp_pct": 8.58
   },
   "degeneracy": {
-    "sites": 20,
-    "files": 8
+    "sites": 22,
+    "files": 9
   },
   "highlight": {
-    "captures": 34,
-    "asserted": 34,
+    "captures": 38,
+    "asserted": 38,
     "coverage_pct": 100,
     "uncovered": []
   }
