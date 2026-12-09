@@ -1,5 +1,5 @@
 # Parser benchmark baseline - regenerate with: ./build.sh bench --update-baseline
-# 3966 files swept; 47 with errors; 483 error nodes
+# 3966 files swept; 43 with errors; 479 error nodes
 249	EasyBuild.FileSystemProvider/src/ProvidedTypes.fs
 1	FAKE/src/app/Fake.Core.String/FakePrintf.fs
 2	FAKE/src/app/Fake.Core.Tasks/TaskRunner.fs
@@ -23,8 +23,6 @@
 1	Fable/src/fcs-fable/src/Compiler/Checking/Expressions/CheckExpressions.fs
 11	Fable/src/fcs-fable/src/Compiler/Facilities/prim-parsing.fs
 2	Fable/src/fcs-fable/src/Compiler/Optimize/Optimizer.fs
-1	Fable/src/fcs-fable/src/Compiler/Service/ServiceParsedInputOps.fs
-1	Fable/src/fcs-fable/src/Compiler/Service/SynExpr.fs
 2	Fable/src/fcs-fable/src/Compiler/Symbols/FSharpDiagnostic.fs
 10	Fable/src/fcs-fable/src/Compiler/Utilities/TaggedCollections.fs
 1	Fable/src/fcs-fable/src/Compiler/Utilities/range.fs
@@ -41,8 +39,6 @@
 3	fparsec/FParsec/Primitives.fs
 1	fsharp/src/Compiler/AbstractIL/ilread.fs
 10	fsharp/src/Compiler/Driver/GraphChecking/FileContentMapping.fs
-1	fsharp/src/Compiler/Service/ServiceParsedInputOps.fs
-1	fsharp/src/Compiler/Service/SynExpr.fs
 1	fsharp/src/Compiler/TypedTree/TypedTreeOps.Attributes.fs
 1	fsharp/src/FSharp.Core/async.fs
 12	fsharp/src/FSharp.Core/prim-types.fs

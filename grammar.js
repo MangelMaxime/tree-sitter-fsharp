@@ -1989,7 +1989,7 @@ export default grammar({
         named_field_pat: $ => seq(
             field('name', $.identifier),
             "=",
-            field('value', $.pattern),
+            field('value', choice($.pattern, $.list_tuple_pattern)),
         ),
 
         // Pattern precedence: `as` (0) < `|` and `&` (1) < `::` (2).

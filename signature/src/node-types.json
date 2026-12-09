@@ -11884,6 +11884,10 @@
         "required": true,
         "types": [
           {
+            "type": "list_tuple_pattern",
+            "named": true
+          },
+          {
             "type": "pattern",
             "named": true
           }

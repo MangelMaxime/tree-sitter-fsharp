@@ -1847,3 +1847,49 @@ let :? System.Exception = box 3
       (long_identifier
         (identifier))
       (int_literal))))
+
+================================================================================
+Named field pattern whose value is an unparenthesized tuple
+================================================================================
+
+match path with
+| Some lid, Field(fieldName = lid, _) :: _ -> lid
+| _ -> None
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (match_expression
+    (long_identifier
+      (identifier))
+    (match_arm
+      (pattern
+        (identifier_pattern
+          (long_identifier
+            (identifier))
+          (long_identifier
+            (identifier))))
+      (pattern
+        (cons_pattern
+          (pattern
+            (named_field_pattern
+              (long_identifier
+                (identifier))
+              (named_field_pat
+                (identifier)
+                (list_tuple_pattern
+                  (pattern
+                    (identifier_pattern
+                      (long_identifier
+                        (identifier))))
+                  (pattern
+                    (wildcard_pattern))))))
+          (pattern
+            (wildcard_pattern))))
+      (long_identifier
+        (identifier)))
+    (match_arm
+      (pattern
+        (wildcard_pattern))
+      (long_identifier
+        (identifier)))))
