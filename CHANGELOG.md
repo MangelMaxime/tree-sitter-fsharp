@@ -1,5 +1,5 @@
 ---
-last_commit_released: 116d3b46407818b8cb33d7d3db2729e6b40d8377
+last_commit_released: c3327102743c5cfa2864f3a36d67daaf63bb4806
 name: tree-sitter-fsharp
 updaters:
   - json:
@@ -23,6 +23,31 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 This changelog is generated using [EasyBuild.ShipIt](https://github.com/easybuild-org/EasyBuild.ShipIt).
 
 ⚠ Only edit the front matter metadata at the top of this file. All other changes will be overwritten when a new release is created.
+
+## 0.3.1 - 2026-12-09
+
+### 🐞 Bug Fixes
+
+* *(grammar)* Fuse literal suffixes into their tokens ([3eb2689](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/3eb26899fdf54b053cde36947c2ed4cce5cf299c))
+* *(grammar)* Parse SRTP calls with a caret type parameter as arguments ([920f368](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/920f3686a2f668113e15e55cb458577e864b9641))
+* *(grammar)* Allow a tuple as a named field pattern value ([9f9b140](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/9f9b1407703513c041dfd93003f17cd3bfc878e5))
+* *(grammar)* Allow a type annotation on a list element ([627798c](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/627798c2395fe674746c811a91b449623092d134))
+* *(grammar)* Parse a parenthesised group of typed parameters in a tuple ([d73438b](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/d73438b8bee444abbbd4d3b2282807c4a50f41a0))
+* *(grammar)* Parse type arguments on a member of a call result ([dde27af](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/dde27af9c5c4ab5bb062e18e40f977059b0f98a6))
+* *(grammar)* Parse typeof member chains as prefix operator operands ([f4b9f11](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/f4b9f11797bbed84145355b1da7b295287a0dc31))
+* *(grammar)* Parse the (..) union case pattern ([0e40051](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/0e400514630de968cd1d2d5f8aa2de28b64b8149))
+* *(grammar)* Parse -. and +. as prefix operators ([226de49](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/226de49471069d1dbe660a24b67672c7ba65c68e))
+* *(grammar)* Accept line comments inside unit ([814c7b3](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/814c7b30055958248995653560cef802eaa70a5b))
+* *(grammar)* Accept prefix type parameters on type extensions ([f0f1133](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/f0f1133d9459b12b86b09264040fb4e0d1893b49))
+* *(grammar)* Accept (..) as an operator name ([596e1ff](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/596e1ffba96f6f1cbe88f7ee0e3cbfb03b08d00e))
+* *(grammar)* Accept ([]) and (::) as union case names ([2710d95](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/2710d95f71c2ec0e455ac51c57f2346dd6adf1c6))
+* *(scanner)* Give leading +, - and @ the infix offside grace ([44c0db9](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/44c0db9820f02db0deedb14d480d15c4d3bb36d8))
+* *(scanner)* Offside grace for long leading operators in layouts ([ddd9e0f](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/ddd9e0fb594c6422de3ba99d397566eb28b9f7e7))
+* *(scanner)* Close a match at an own-line closing delimiter ([4ffa7c1](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/4ffa7c13add5e45742ca6c2b872b82f692bd7a7b))
+* *(scanner)* Treat a comment after a trailing ; as end of line ([6dd6201](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/6dd62018bd0304feb2e7d1e7150b52a8e1ed7cbf))
+* *(scanner)* Do not nest on (*) inside a block comment ([f5f2951](https://github.com/MangelMaxime/tree-sitter-fsharp/commit/f5f2951a085b600f6a533091f316fc006d668c5a))
+
+<strong><small>[View changes on Github](https://github.com/MangelMaxime/tree-sitter-fsharp/compare/116d3b46407818b8cb33d7d3db2729e6b40d8377..c3327102743c5cfa2864f3a36d67daaf63bb4806)</small></strong>
 
 ## 0.3.0 - 2026-12-02
 
