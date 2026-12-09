@@ -1548,6 +1548,17 @@ static Step mid_semicolon(Scanner *s, TSLexer *lexer, const bool *valid, Ctx *to
                 if (closer) { return close_top(s, lexer, LAYOUT_END); }
                 if (a == '|') return DECLINED;     // lookahead consumed
             }
+            if (lexer->lookahead == '/') {
+                lexer->advance(lexer, true);
+                if (lexer->lookahead != '/') return DECLINED;
+                skip_line(lexer);
+            } else if (lexer->lookahead == '(') {
+                lexer->advance(lexer, true);
+                if (lexer->lookahead != '*') return DECLINED;
+                lexer->advance(lexer, true);
+                if (lexer->lookahead == ')' || !skip_comment_body(lexer, true)) return DECLINED;
+                skip_hspace(lexer);
+            }
             if (at_line_end(lexer->lookahead)) {
                 uint32_t ncol; int32_t nfirst = 0;
                 if (!next_line_indent(s, lexer, &ncol, &nfirst) || ncol < top->col) {

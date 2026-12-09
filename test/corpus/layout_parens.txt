@@ -413,3 +413,33 @@ let f () =
       (symbolic_op)
       (long_identifier
         (identifier)))))
+
+================================================================================
+Trailing semicolon followed by a comment ends the block
+================================================================================
+
+let f () =
+    b ()
+    a (); // trailing
+let g = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (parameter
+      (unit))
+    (sequence_expression
+      (application_expression
+        (long_identifier
+          (identifier))
+        (unit))
+      (application_expression
+        (long_identifier
+          (identifier))
+        (unit))))
+  (line_comment)
+  (let_binding
+    (identifier)
+    (int_literal)))
