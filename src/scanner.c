@@ -1740,10 +1740,9 @@ static Step boundary_infix_continuation(TSLexer *lexer, Ctx *top, uint32_t col, 
     // A leading infix operator continues the previous line unless it dedents below an S_EXPR body or
     // sits at/below a match arm column. FSC grants an infix token an offside grace of its length + 1.
     bool expr_strict = (top->sort == S_EXPR && col < top->col);
-    bool infix_continues = 
-                       // `<=`: an operator at the arm column cannot be an arm, so the arm-list ends.
-                       !(top->sort == S_MATCH && col <= top->col) &&
-                       !(top->sort == S_LAYOUT && col + 4 < top->col);
+    bool layout_far = (top->sort == S_LAYOUT && col + 4 < top->col);
+    // `<=`: an operator at the arm column cannot be an arm, so the arm-list ends.
+    bool infix_continues = !(top->sort == S_MATCH && col <= top->col);
 
     // `|` alone is a match arm; `&` and `:` count only doubled; unary-capable `!` `~` are excluded.
     if (infix_continues) {
@@ -1768,8 +1767,10 @@ static Step boundary_infix_continuation(TSLexer *lexer, Ctx *top, uint32_t col, 
         else if (c0 == '/') infix = (c1 != '/');                       // `//` is a comment
         else                infix = true;
         if (infix && top->sort == S_EXPR && !top->par && col + oplen + 1 < top->col) infix = false;
+        if (infix && layout_far && col + oplen + 1 < top->col) infix = false;
         if (infix) return DECLINED;
     }
+    if (layout_far) return PASS;
 
     // Leading `+`/`-`/`@` continue only in a layout body (brackets and arm-lists keep the newline
     // as a separator). Not `->`, `@"..."`, `@>`/`@@>`; `@@` followed by anything else is an operator.

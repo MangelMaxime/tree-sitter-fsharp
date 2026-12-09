@@ -391,3 +391,25 @@ let f () =
               (identifier))))
         (long_identifier
           (identifier))))))
+
+================================================================================
+Long leading operator continues a body within its length + 1 grace
+================================================================================
+
+let f () =
+       a
+  <|>* b
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_binding
+    (identifier)
+    (parameter
+      (unit))
+    (binary_expression
+      (long_identifier
+        (identifier))
+      (symbolic_op)
+      (long_identifier
+        (identifier)))))
