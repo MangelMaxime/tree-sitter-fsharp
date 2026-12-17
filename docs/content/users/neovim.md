@@ -36,8 +36,8 @@ Run from a clone of the repository, the script builds that clone instead of down
 ```bash
 git clone https://github.com/MangelMaxime/tree-sitter-fsharp
 cd tree-sitter-fsharp
-npx tree-sitter build --output fsharp.so
-npx tree-sitter build --output fsharp_signature.so signature
+npx tree-sitter-cli build --output fsharp.so
+npx tree-sitter-cli build --output fsharp_signature.so signature
 
 mkdir -p ~/.config/nvim/parser ~/.config/nvim/queries/fsharp ~/.config/nvim/queries/fsharp_signature
 cp fsharp.so ~/.config/nvim/parser/fsharp.so
