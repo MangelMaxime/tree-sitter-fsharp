@@ -46,7 +46,7 @@ QUERIES=(highlights indents injections locals rainbows tags textobjects folds)
 if command -v tree-sitter >/dev/null 2>&1; then
     TS=(tree-sitter)
 elif command -v npx >/dev/null 2>&1; then
-    TS=(npx --yes tree-sitter)
+    TS=(npx --yes tree-sitter-cli)
 else
     echo "error: need the 'tree-sitter' CLI or 'npx' on PATH" >&2
     exit 1
